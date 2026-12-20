@@ -1,0 +1,8 @@
+
+error_type,error_message,category
+AssertionError,2 != 8,ASSERTION_FAILURE
+ModuleNotFoundError,No module named requests,DEPENDENCY_FAILURE
+SyntaxError,invalid syntax,SYNTAX_FAILURE
+ZeroDivisionError,division by zero,RUNTIME_FAILURE
+KeyError,missing configuration key,CONFIGURATION_FAILURE
+TimeoutError,test execution timed out,TIMEOUT_FAILURE

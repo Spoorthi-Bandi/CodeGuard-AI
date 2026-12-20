@@ -1,0 +1,36 @@
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+# Git
+.git/
+
+# Local databases and generated data
+data/raw/
+data/processed/
+data/chroma_db/
+datasets/raw/
+datasets/processed/
+
+# User uploads and generated files
+uploads/
+workspace/
+C:/CodeGuard_Workspace/
+*.log
+
+# Archives
+*.zip
+
+# Temporary frontend experiment
+public_frontend/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
