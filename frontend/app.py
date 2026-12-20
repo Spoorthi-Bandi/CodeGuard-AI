@@ -7,7 +7,7 @@ import streamlit as st
 # CONFIGURATION
 # ==================================================
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = "https://codeguard-ai-backend.onrender.com"
 MAX_REPAIR_ATTEMPTS = 5
 
 st.set_page_config(
