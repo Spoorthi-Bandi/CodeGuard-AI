@@ -1,0 +1,15 @@
+
+fastapi
+uvicorn[standard]
+python-multipart
+streamlit
+requests
+pandas
+numpy
+scikit-learn
+sentence-transformers
+langchain
+langchain-community
+chromadb
+ollama
+pydantic
