@@ -1,14 +1,20 @@
 
 FROM python:3.10-slim
 
-RUN groupadd --gid 10001 runner && \
-    useradd --uid 10001 --gid 10001 \
-    --no-create-home --shell /usr/sbin/nologin runner
-
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV HOME=/tmp
 
-WORKDIR /workspace
+WORKDIR /app
 
-USER 10001:10001
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY backend ./backend
+COPY src ./src
+COPY datasets ./datasets
+
+EXPOSE 8000
+
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
