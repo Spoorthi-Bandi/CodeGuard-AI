@@ -8,7 +8,7 @@ ENV HOME=/tmp
 WORKDIR /app
 
 COPY requirements.txt .
-RUN python -m pip install --no-cache-dir fastapi "uvicorn[standard]"
+RUN python -m pip install --no-cache-dir -r requirements.txt
 
 COPY backend ./backend
 COPY src ./src

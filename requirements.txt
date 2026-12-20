@@ -13,3 +13,4 @@ langchain-community
 chromadb
 ollama
 pydantic
+python-multipart
