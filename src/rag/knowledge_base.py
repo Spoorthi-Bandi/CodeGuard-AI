@@ -1,23 +1,48 @@
 
+import os
 from pathlib import Path
 
-import chromadb
-from sentence_transformers import SentenceTransformer
-
+# Set CODEGUARD_DISABLE_RAG=1 on cloud deployments.
+RAG_DISABLED = os.getenv("CODEGUARD_DISABLE_RAG", "0") == "1"
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "data" / "chroma_db"
 
-embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+embedding_model = None
+client = None
+collection = None
 
-client = chromadb.PersistentClient(path=str(DB_PATH))
 
-collection = client.get_or_create_collection(
-    name="failure_knowledge"
-)
+def initialize_rag():
+    global embedding_model, client, collection
+
+    if RAG_DISABLED:
+        return False
+
+    if collection is not None:
+        return True
+
+    import chromadb
+    from sentence_transformers import SentenceTransformer
+
+    DB_PATH.mkdir(parents=True, exist_ok=True)
+
+    embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+
+    client = chromadb.PersistentClient(path=str(DB_PATH))
+
+    collection = client.get_or_create_collection(
+        name="failure_knowledge"
+    )
+
+    return True
 
 
 def add_failure_examples():
+
+    if not initialize_rag():
+        print("RAG is disabled in cloud mode.")
+        return
 
     failures = [
         {
@@ -61,14 +86,19 @@ def add_failure_examples():
 
 def search_similar_failures(query, n_results=2):
 
-    if collection.count() == 0:
+    if not initialize_rag():
+        return []
+
+    count = collection.count()
+
+    if count == 0:
         return []
 
     query_embedding = embedding_model.encode(query).tolist()
 
     results = collection.query(
         query_embeddings=[query_embedding],
-        n_results=min(n_results, collection.count())
+        n_results=min(n_results, count)
     )
 
     similar_failures = []
